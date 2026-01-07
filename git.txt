@@ -1,0 +1,339 @@
+Program 12
+
+Name: Undo Changes by Commit (Git Revert)
+Aim: Undo changes introduced by a specific commit while preserving history.
+
+Steps / Syntax:
+
+Identify the commit to revert
+
+git log --oneline
+
+
+Note the commit ID you want to undo (e.g., abc123).
+
+Revert the commit
+
+git revert abc123
+
+
+Creates a new commit that negates changes of abc123.
+
+Provide commit message (if prompted)
+
+Type your message in the editor window.
+
+Exit the editor
+
+Ctrl-C
+:qa!
+
+
+Closes Vim without saving extra changes.
+
+Check status
+
+git log --oneline
+
+
+Confirms the revert commit is added.
+
+
+
+
+Program 11
+
+Name: Display Last N Commits (Git Log)
+Aim: Show the last five commits in the repository history.
+
+Steps / Syntax:
+
+Show last 5 commits with full details
+
+git log -n 5
+
+
+Show last 5 commits in concise format
+
+git log -n 5 --oneline
+
+
+Shows abbreviated commit hash + commit message.
+
+
+
+
+
+Program 10
+
+Name: List Commits by Author in Date Range
+Aim: Display all commits made by a specific author between given dates.
+
+Pre-Requisite:
+
+Must be inside the Git repository where you want to check commits.
+
+cd /path/to/your/repo
+
+
+Steps / Syntax:
+
+Check author commits between date range
+
+git log --author="JohnDoe" --since="2023-01-01" --until="2023-12-31"
+
+
+Replace "JohnDoe" with the author’s name.
+
+Replace dates as required.
+
+Optional: concise output
+
+git log --author="JohnDoe" --since="2023-01-01" --until="2023-12-31" --oneline
+
+
+
+
+
+Program 9
+
+Name: View Specific Commit Details
+Aim: Display details of a specific commit, including author, date, and changes.
+
+Pre-Requisite:
+
+Must be inside the Git repository.
+
+cd /path/to/repo
+
+
+Steps / Syntax:
+
+Using git show to view full commit details
+
+git show <commit-ID>
+
+
+Replace <commit-ID> with the actual commit hash (e.g., abc123).
+
+Displays commit message, author, date, and code changes.
+
+Using git log to view commit in one line
+
+git log -n 1 <commit-ID>
+
+
+Concise summary format
+
+git log -n 1 --pretty=format:"%h - %an, %ar : %s" <commit-ID>
+
+
+%h → abbreviated hash
+
+%an → author name
+
+%ar → relative time
+
+%s → commit message
+
+
+
+
+Program 8
+
+Name: Cherry-Pick a Range of Commits
+Aim: Apply a range of commits from a source branch onto the current branch.
+
+Pre-Requisite:
+
+Must be inside the Git repository.
+
+Must know the commit hashes you want to cherry-pick.
+
+Current branch should be the branch where you want the commits applied.
+
+cd /path/to/repo
+git checkout target-branch
+
+
+Steps / Syntax:
+
+Check commit history on source branch
+
+git log source-branch --oneline
+
+
+Note the <start-commit> and <end-commit> hashes.
+
+Cherry-pick the commit range
+
+git cherry-pick <start-commit>^..<end-commit>
+
+
+^ excludes the start commit itself.
+
+Example:
+
+git cherry-pick A^..B
+
+
+If conflicts occur, resolve them
+
+# edit conflicting files
+git add <resolved-file>
+git cherry-pick --continue
+
+
+Abort cherry-pick (if needed)
+
+git cherry-pick --abort
+
+
+
+
+Program 7
+
+Name: Git Tags and Releases
+Aim: Create a lightweight tag for a commit in your local repository.
+
+Pre-Requisite:
+
+Must be inside a Git repository.
+
+Must have at least one commit in the repository.
+
+cd /path/to/repo
+git init          # if repo not initialized
+git add <file>
+git commit -m "Initial commit"
+
+
+Steps / Syntax:
+
+Create a lightweight tag
+
+git tag v1.0
+
+
+Tags the latest commit (HEAD).
+
+Tag a specific commit (optional)
+
+git tag v1.0 <commit-hash>
+
+
+Verify existing tags
+
+git tag
+
+
+View tagged commit details
+
+git show v1.0
+
+
+Push tag to remote (optional)
+
+git push origin v1.0
+
+
+To push all tags:
+
+git push origin --tags
+
+
+
+
+Program 6
+
+Name: Merge Feature Branch into Master with Custom Commit Message
+Aim: Merge a feature branch into master while providing a custom commit message.
+
+Pre-Requisite:
+
+Must be inside a Git repository.
+
+Must have master branch and feature branch with commits.
+
+cd /path/to/repo
+git checkout master   # ensure you’re on master
+
+
+Steps / Syntax:
+
+Initialize repository and create master commit (if starting fresh)
+
+git init my-project
+cd my-project
+echo "Master version" > welcome.txt
+git add welcome.txt
+git commit -m "master commit"
+
+
+Create and switch to feature branch
+
+git checkout -b feature-branch
+echo "Added login feature" >> welcome.txt
+git add welcome.txt
+git commit -m "branch commit"
+
+
+Switch back to master branch
+
+git checkout master
+
+
+Merge feature branch into master with a custom commit message
+
+git merge feature-branch --no-ff -m "Merge feature-branch: implemented login functionality"
+
+
+
+
+Name: Fetch Latest Changes and Rebase Local Branch
+Aim: Fetch changes from a remote repository and rebase your local branch onto updated remote branch.
+
+Pre-Requisite:
+
+Must be inside the Git repository.
+
+Must have remote repository configured (origin).
+
+Must be on the local branch you want to update.
+
+cd /path/to/repo
+git remote -v    # check remote URL
+git branch       # check current branch
+
+
+Steps / Syntax:
+
+Check current branch
+
+git branch
+
+
+Fetch changes from remote
+
+git fetch origin
+
+
+Switch to local branch (if not already on it)
+
+git checkout feature-xyz
+
+
+Rebase local branch onto updated remote main branch
+
+git rebase origin/main
+
+
+Git rewinds local changes, applies remote changes, then reapplies local commits on top.
+
+Push rebased branch (force push required)
+
+git push origin feature-xyz --force
+
+
+
+
